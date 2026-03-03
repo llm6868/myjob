@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.AppointmentMapper">
+
+    <select id="selectAll" resultMap="AppointmentResultMap">
+        SELECT
+            a.*,
+            r.price AS room_price,
+            r.name AS room_name,
+            (SELECT ri.url
+             FROM room_images ri
+             WHERE ri.room_id = a.room_id
+             ORDER BY ri.id
+                LIMIT 1) AS room_image_url
+        FROM appointment a
+            LEFT JOIN room r ON a.room_id = r.id
+        <where>
+            <!-- 普通用户：查询自己的预约 -->
+            <if test="role == 'user'">
+                a.user_id = #{userId}
+            </if>
+            <!-- 房东：查询自己房间的被预约记录 -->
+            <if test="role == 'owner'">
+                r.owner_id = #{ownerId}
+            </if>
+        </where>
+    </select>
+
+    <resultMap id="AppointmentResultMap" type="com.example.pojo.Appointment">
+        <!-- 基础字段映射 -->
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="roomId" column="room_id"/>
+        <result property="createTime" column="create_time"/>
+        <result property="date" column="date"/>
+        <result property="time" column="time"/>
+        <result property="status" column="status"/>
+        <result property="remark" column="remark"/>
+        <result property="phone" column="phone"/>
+
+        <!-- 新增关联字段 -->
+        <result property="roomPrice" column="room_price"/>
+        <result property="roomName" column="room_name"/>
+        <result property="roomImageUrl" column="room_image_url"/>
+    </resultMap>
+
+
+    <insert id="add" parameterType="com.example.pojo.Appointment" useGeneratedKeys="true" keyProperty="id">
+        insert into appointment(user_id,room_id,create_time,time,status,remark,phone)
+        values(#{userId},#{roomId},NOW(),#{time},#{status},#{remark},#{phone})
+    </insert>
+
+    <!-- Mapper XML 中添加 exists 查询 -->
+    <select id="existsByUserAndRoom" resultType="int">
+        SELECT COUNT(*)
+        FROM appointment
+        WHERE user_id = #{userId}
+          AND room_id = #{roomId}
+          AND create_time BETWEEN #{startTime} AND #{endTime}
+    </select>
+
+    <update id="cancelAppointment" parameterType="com.example.pojo.Appointment">
+        update appointment set status = #{status},cancel_reason = #{cancelReason}
+        where id = #{id}
+    </update>
+
+    <select id="selectAllByTimeAndStatus" resultType="com.example.pojo.Appointment">
+        SELECT * FROM appointment
+        WHERE time &lt;= #{time} AND status = #{status}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE appointment
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <select id="unProcessedCount" resultType="Integer">
+        SELECT COUNT(*) FROM appointment a
+        LEFT JOIN room r ON a.room_id = r.id
+        WHERE r.owner_id = #{ownerId}
+        AND   a.status = 0
+    </select>
+
+    <select id="countPendingAppointments" resultType="Integer">
+        SELECT COUNT(*)
+        FROM appointment a
+        LEFT JOIN room r ON a.room_id = r.id
+            WHERE r.owner_id = #{ownerId} AND a.status = 0
+    </select>
+
+    <select id="countTodayNewAppointments" resultType="Integer">
+        SELECT COUNT(*)
+        FROM appointment a
+        LEFT JOIN room r ON a.room_id = r.id
+        WHERE r.owner_id = #{ownerId}
+        AND DATE(a.create_time) = #{today}
+        AND a.status = 0
+    </select>
+
+
+
+</mapper>

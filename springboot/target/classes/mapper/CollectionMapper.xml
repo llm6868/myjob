@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CollectionMapper">
+
+    <select id="selectAll" resultMap="CollectionWithRoomResultMap">
+        SELECT  c.id as collection_id,
+        c.user_id,
+        c.room_id,
+        c.create_time,
+        r.id as room_id,
+        r.price as room_price,
+        r.name as room_name,
+        ri.url , <!-- 图片URL字段 -->
+        <!-- 补充其他需要的房间字段 -->
+        rt.name as room_type
+        FROM collection c
+        INNER JOIN room r ON c.room_id = r.id
+        INNER JOIN room_type rt ON rt.id = r.type_id
+        INNER JOIN room_images ri ON r.id = ri.room_id  <!-- 关联图片表 -->
+        WHERE c.user_id = #{userId}
+        and r.status != '1'
+        ORDER BY c.id ASC
+    </select>
+    <resultMap id="CollectionWithRoomResultMap" type="com.example.pojo.Collection">
+        <id property="id" column="collection_id"/>  <!-- 映射收藏表的主键 -->
+        <result property="userId" column="user_id"/>
+        <result property="roomId" column="room_id"/>
+        <result property="createTime" column="create_time"/>
+
+        <!-- 关联房间对象 -->
+        <association property="room" javaType="com.example.pojo.Room">
+            <id property="id" column="room_id"/>     <!-- 映射房间表的主键 -->
+            <result property="price" column="room_price"/>
+            <result property="name" column="room_name"/>
+            <!-- 补充其他字段映射 -->
+            <result property="roomType" column="room_type"/>
+
+            <!-- 房间图片映射 -->
+            <collection property="roomImages" ofType="java.lang.String">
+                <result property="url" column="url"/>
+            </collection>
+        </association>
+    </resultMap>
+
+
+    <insert id="add" parameterType="com.example.pojo.Collection">
+        insert into collection(user_id,room_id,create_time)
+        values(#{userId},#{roomId},NOW())
+    </insert>
+
+    <!-- Mapper XML 中添加 exists 查询 -->
+    <select id="existsByUserAndRoom" resultType="boolean">
+        SELECT COUNT(1)
+        FROM collection
+        WHERE user_id = #{userId}
+          AND room_id = #{roomId}
+            LIMIT 1
+    </select>
+
+
+</mapper>

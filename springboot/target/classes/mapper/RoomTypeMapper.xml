@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.RoomTypeMapper">
+
+    <select id="selectAll" resultType="com.example.pojo.RoomType">
+        SELECT * FROM room_type
+        <where>
+            <if test="name != null "> name like concat('%',#{name},'%')</if>
+        </where>
+
+        order by id asc
+    </select>
+
+    <insert id="add" parameterType="com.example.pojo.RoomType">
+        insert into room_type(name,description,num)
+        values(#{name},#{description},#{num})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.pojo.RoomType">
+        update room_type set name = #{name},description = #{description},num=#{num}
+        where id = #{id}
+    </update>
+
+    <!-- 更新房间类型数量 -->
+    <update id="updateRoomCount">
+        UPDATE room_type
+        SET num = #{count}
+        WHERE id = #{typeId}
+    </update>
+
+</mapper>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.MessageMapper">
+
+    <select id="selectByReceiver" resultType="com.example.pojo.Message">
+        SELECT * FROM message
+        WHERE receiver_id = #{receiverId} and receiver_type = #{receiverType}
+        ORDER BY create_time DESC
+            LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countUnread" resultType="Integer">
+        SELECT COUNT(*) FROM message
+        WHERE receiver_id = #{receiverId}  AND receiver_type = #{receiverType} AND status = 0
+    </select>
+
+    <update id="markAsRead">
+        UPDATE message
+        SET status = 1
+        WHERE receiver_id = #{receiverId}
+        AND receiver_type = #{receiverType}
+        ANd id = #{messageId}
+        AND status = 0 <!-- 仅更新未读消息 -->
+    </update>
+
+    <update id="markAllAsRead">
+        UPDATE message
+        SET status = 1
+        WHERE receiver_id = #{receiverId}
+        AND receiver_type = #{receiverType}
+        AND status = 0 <!-- 仅更新未读消息 -->
+    </update>
+
+
+
+</mapper>

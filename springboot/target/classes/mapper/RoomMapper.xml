@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.RoomMapper">
+
+    <select id="selectRoomByRole" resultType="com.example.pojo.Room" resultMap="RoomWithImagesAndOwnerResultMap">
+        select r.*,ri.url,o.name as owner_name,o.phone,rt.name as type_name
+        from room r
+        LEFT JOIN room_images ri ON r.id = ri.room_id
+        LEFT JOIN owner o ON r.owner_id = o.id
+        LEFT JOIN room_type rt ON r.type_id = rt.id
+        <where>
+            <!-- 普通用户默认过滤已下架 -->
+            <if test="status == null and role == 'user'">
+            AND status != '1'
+            </if>
+
+            <if test="role == 'owner'">
+                AND r.owner_id = #{ownerId}
+            </if>
+
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <!-- 联合搜索 name 或 description -->
+          <if test="keyword != null and keyword != ''">
+                AND (r.name LIKE concat('%', #{keyword}, '%') OR r.description LIKE concat('%', #{keyword}, '%'))
+            </if>
+
+             <!--根据房间分类id查询-->
+            <if test="typeId != null "> and rt.id = #{typeId}</if>
+            <if test="roomId != null"> and r.id = #{roomId}</if>
+        </where>
+        order by id asc
+    </select>
+
+    <resultMap id="RoomWithImagesAndOwnerResultMap" type="com.example.pojo.Room">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="description" column="description"/>
+        <result property="price" column="price"/>
+        <result property="ownerId" column="owner_id"/>
+        <result property="status" column="status"/>
+        <result property="area" column="area"/>
+        <result property="typeId" column="type_id"/>
+        <result property="commentCount" column="comment_count"/>
+        <result property="size" column="size"/>
+        <!-- 房间图片映射 -->
+        <collection property="roomImages" ofType="java.lang.String">
+            <result property="url" column="url"/>
+        </collection>
+        <!-- 房东信息映射 -->
+        <collection property="owner" javaType="com.example.pojo.Owner">
+            <result property="name" column="owner_name"/>
+            <result property="phone" column="phone"/>
+        </collection>
+
+        <!-- 房间分类映射 -->
+        <collection property="roomType" ofType="java.lang.String">
+            <result property="name" column="type_name"/>
+        </collection>
+    </resultMap>
+
+    <insert id="add" useGeneratedKeys="true" keyProperty="id" parameterType="com.example.pojo.Room">
+        insert into room(name,description,price,owner_id,status,area,type_id,comment_count,size, phone)
+        values(#{name},#{description},#{price},#{ownerId},#{status},#{area},#{typeId},#{commentCount},#{size}, #{phone})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.pojo.Room">
+        update room set name = #{name},description = #{description},price = #{price},status = #{status},
+                        area=#{area},type_id=#{typeId},comment_count=#{commentCount}, size=#{size}, phone=#{phone}
+        where id = #{id}
+    </update>
+
+    <select id="countByTypeId" resultType="int">
+        SELECT COUNT(*)
+        FROM room
+        WHERE type_id = #{typeId}
+    </select>
+
+    <!-- 更新房间评论数量 -->
+    <update id="updateCommentCount">
+        UPDATE room
+        SET comment_count = #{count}
+        WHERE id = #{roomId}
+    </update>
+
+    <select id="getRoomStatistics" resultType="java.util.Map">
+        SELECT
+           COUNT(*) as total,
+            SUM(CASE WHEN status = '1' THEN 1 ELSE 0 END) as occupied,
+           SUM(CASE WHEN status = '0' THEN 1 ELSE 0 END) as available
+           FROM room
+            WHERE owner_id = #{ownerId}
+    </select>
+    
+
+
+</mapper>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.RoomImageMapper">
+
+    <select id="selectAll" resultType="com.example.pojo.RoomImage">
+        select * from room_images
+        <where>
+            <if test="type != null "> name like concat('%',#{type},'%')</if>
+        </where>
+        order by id asc
+    </select>
+
+    <insert id="add" parameterType="com.example.pojo.RoomImage">
+        insert into room_images(room_id,url,create_time,update_time,type)
+        values(#{roomId},#{url},NOW(),NOW(),#{type})
+    </insert>
+
+    <update id="updateById" parameterType="com.example.pojo.RoomImage">
+        update room_images set url = #{url},create_Time=NOW(),update_time=NOW(),type=#{type}
+        where id = #{id}
+    </update>
+
+</mapper>

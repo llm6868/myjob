@@ -1,0 +1,286 @@
+.front-header {
+    display: flex;
+    height: 60px;
+    line-height: 60px;
+    border-bottom: 1px solid #eee;
+    background: #fff
+}
+
+.front-header-left {
+    width: 350px;
+    display: flex;
+    align-items: center;
+    padding-left: 30px
+}
+
+.front-header-dropdown img,.front-header-left img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%
+}
+
+.front-header-left .title {
+    flex: 1;
+    color: #355476;
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 20px;
+    font-weight: 700
+}
+
+.front-header-center {
+    flex: 1
+}
+
+.front-header-right {
+    width: 200px;
+    padding-right: 20px;
+    text-align: right
+}
+
+.front-header-dropdown {
+    display: flex;
+    align-items: center;
+    justify-content: right
+}
+
+.el-dropdown-menu {
+    width: 100px!important;
+    text-align: center!important
+}
+
+.el-carousel__item img {
+    width: 100%
+}
+
+.main-content {
+    width: 100%;
+    margin: 5px auto
+}
+
+.hotel-content {
+    width: 70%;
+    margin: 5px auto
+}
+
+.main-line {
+    display: flex;
+    margin-bottom: 20px
+}
+
+.main-text {
+    background-color: #fff;
+    padding: 0 20px;
+    color: #333;
+    line-height: 30px;
+    font-size: 16px;
+    text-align: justify;
+    text-indent: 2rem;
+    overflow-y: scroll;
+    height: 40vh
+}
+
+.main-text::-webkit-scrollbar {
+    width: 0
+}
+
+.main-img,.main-video {
+    background-color: #fff;
+    padding: 0 2px
+}
+
+.main-img img,.main-video video {
+    height: 300px;
+    width: 100%;
+    border-bottom-left-radius: 40%;
+    border-bottom-right-radius: 40%;
+    display: block
+}
+
+.main-img-text-line {
+    background-color: #fff;
+    padding: 0 5px
+}
+
+.main-img-text-line img {
+    height: 100%
+}
+
+.img-text-line {
+    margin-bottom: 2.5vh;
+    display: flex
+}
+
+.img-text-line img {
+    height: 6vh;
+    width: 6vh;
+    margin-left: 1px;
+    border-radius: 10%
+}
+
+.img-text-line-right {
+    margin-left: 10px;
+    flex: 1;
+    height: 6vh;
+    line-height: 3vh;
+    width: 0
+}
+
+.img-text-line-title {
+    font-size: 17px;
+    font-weight: 700;
+    width: 100%
+}
+
+.img-text-line-subtitle {
+    margin-top: 5px
+}
+
+.main-img-text-grid {
+    background-color: #fff;
+    padding: 0 5px
+}
+
+.img-text-grid {
+    height: 40vh;
+    padding-top: 1vh;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.img-text-grid-item {
+    flex: 1;
+    width: 0;
+    text-align: center
+}
+
+.img-text-grid-item img {
+    width: 35vh;
+    height: 35vh;
+    border-radius: 10px
+}
+
+.img-text-bottom-title {
+    font-size: 16px;
+    font-weight: 700;
+    width: 30vh;
+    height: 4vh;
+    line-height: 4vh;
+    text-align: center;
+    margin: .5vh auto
+}
+
+.main-text-line {
+    background-color: #fff;
+    padding: 0 5px
+}
+
+.text-line-item {
+    font-size: 16px;
+    height: 4vh;
+    line-height: 4vh;
+    font-weight: 700
+}
+
+.item-grid {
+    padding-top: 10px;
+    align-items: center;
+    justify-content: center
+}
+
+.item-hotel {
+    padding: 10px
+}
+
+.item-grid-item {
+    display: inline-block;
+    width: 25%;
+    padding: 10px;
+    text-align: center
+}
+
+.overflowShow {
+    white-space: nowrap
+}
+
+.multi-overflowShow,.overflowShow {
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.multi-overflowShow {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5
+}
+
+.detail-container {
+    width: 70%;
+    background-color: #fff;
+    min-height: 400px;
+    margin: 20px auto;
+    padding-bottom: 20px
+}
+
+.detail-title {
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 700;
+    border-bottom: 1px solid #eee
+}
+
+.detail-comment,.detail-content {
+    width: 90%;
+    min-height: 400px;
+    margin: 10px auto
+}
+
+.detail-richtext {
+    margin: 20px 0
+}
+
+.detail-richtext-title {
+    height: 40px;
+    line-height: 40px;
+    font-size: 20px;
+    font-weight: 700
+}
+
+.detail-richtext-subtitle {
+    margin-top: 10px;
+    color: #909399
+}
+
+.w-e-text p {
+    margin: 10px 0!important
+}
+
+.detail-fields {
+    margin: 10px 0
+}
+
+.detail-fields-card {
+    width: 80%;
+    margin: 10px auto
+}
+
+.detail-fields-item {
+    margin: 10px 0;
+    font-size: 14px;
+    display: flex;
+    justify-content: left
+}
+
+.detail-left-img-fields {
+    display: flex;
+    margin: 10px auto
+}
+
+.detail-left-img-fields-left,.detail-left-img-fields-right {
+    flex: 1
+}
+
+.detail-comment {
+    margin-top: 10px
+}

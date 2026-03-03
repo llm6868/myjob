@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CommentMapper">
+
+    <select id="selectAll" resultType="com.example.pojo.Comment">
+        select c.*,u.name,u.id,r.name as roomName
+        from comment c
+        left join user u on c.user_id = u.id
+        left join room r on c.room_id = r.id
+
+        <where>
+            <if test="roomId != null">and c.room_id = #{roomId}</if>
+            <if test="ownerId != null">and r.owner_id = #{ownerId} </if>
+            <if test="keyword != null">and (c.content like concat('%',#{keyword},'%') or r.name like concat('%',#{keyword},'%'))</if>
+
+        </where>
+
+        order by c.id asc
+    </select>
+
+    <insert id="add" parameterType="com.example.pojo.Comment">
+        insert into comment(user_id,room_id,content,create_time)
+        values(#{userId},#{roomId},#{content},NOW())
+    </insert>
+
+
+</mapper>

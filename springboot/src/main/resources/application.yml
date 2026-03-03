@@ -1,0 +1,54 @@
+# 配置端口
+server:
+  port: 9090
+
+#配置数据库
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+    url: jdbc:mysql://localhost:3306/house_lent?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+
+  jackson:
+    # 设置序列化/反序列化时区为东八区
+    time-zone: Asia/Shanghai
+    # 统一日期格式
+    date-format: yyyy-MM-dd HH:mm:ss
+
+#mybatis依赖
+mybatis:
+  #映射xml
+  mapper-locations: classpath*:mapper/**/*.xml
+  #配置日志
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  type-aliases-package: com.example.pojo
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 开启SQL日志
+    map-underscore-to-camel-case: true
+  type-aliases-package: com.example.pojo
+
+
+
+
+
+##配置rocketMQ
+#rocketmq:
+#  name-server: 192.168.56.101:9876
+#  producer:
+#    group: springBootGroup
+#  consumer:
+#    group: testGroup
+
+#logging:
+#  level:
+#    com.example.task: debug
